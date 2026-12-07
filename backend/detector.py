@@ -58,7 +58,11 @@ def load():
         try:
             from google import genai
 
-            _gemini = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+            # Pin the API version: newer google-genai releases default to /v1, where
+            # the "-latest" aliases are missing and preview models answer 503.
+            from google.genai import types as _gtypes
+            _gemini = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                                   http_options=_gtypes.HttpOptions(api_version=os.getenv("GEMINI_API_VERSION", "v1beta")))
             status["gemini"] = True
         except Exception as e:
             status["gemini_error"] = str(e)[:200]
