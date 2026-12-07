@@ -70,10 +70,15 @@ def gemini_client():
 
 
 # Model names change over time and not every key can use every model.
-# Try these in order and remember the first one that works.
+# Try these in order and remember the first one that works. Models Google has
+# retired (404) are skipped for the rest of the process; busy ones (503) are retried.
 _MODEL_CHAIN = list(dict.fromkeys([GEMINI_MODEL, "gemini-3.5-flash-lite", "gemini-3.8-flash",
-                                   "gemini-flash-latest", "gemini-2.5-flash"]))
+                                   "gemini-flash-latest", "gemini-flash-lite-latest"]))
 _working_model = None
+_retired = set()
+_ROUNDS = 3            # passes through the model list when every model is busy
+_BACKOFF = (2, 4)      # seconds to wait before round 2 and round 3
+_DEADLINE = 45         # never spend longer than this on one request
 
 
 def explain(e):
@@ -84,6 +89,8 @@ def explain(e):
         return "Gemini API key is invalid. Copy it again from aistudio.google.com/apikey into backend/.env."
     if "429" in msg or "resource_exhausted" in low or "quota" in low:
         return "Gemini free quota reached for now. Wait a minute, or create a new key."
+    if _is_busy(low):
+        return "Google's Gemini servers are busy right now. Please try again in a few seconds."
     if "permission" in low or "403" in msg:
         return "This Gemini key is not allowed to use the API. Create a new key in AI Studio."
     if "location" in low or "region" in low:
@@ -91,29 +98,65 @@ def explain(e):
     return f"Gemini error: {msg[:160]}"
 
 
+def _is_busy(low):
+    return ("503" in low or "unavailable" in low or "overloaded" in low or "high demand" in low
+            or "500" in low or "internal" in low or "deadline" in low or "timed out" in low)
+
+
+def _is_retired(low):
+    return "not_found" in low or "404" in low or "not found" in low or "not supported" in low
+
+
+def _is_quota(low):
+    return "429" in low or "resource_exhausted" in low or "quota" in low
+
+
 def gemini_generate(contents, config):
-    """Call Gemini, falling back through model names on 'model not found'."""
+    """Call Gemini. Skips retired models, moves on from busy/over-quota ones,
+    and retries the whole list with a short wait when Google is overloaded."""
     global _working_model
+    import time as _t
+    start = _t.time()
     last = None
-    for model in ([_working_model] if _working_model else []) + _MODEL_CHAIN:
-        try:
-            resp = _gemini.models.generate_content(model=model, contents=contents, config=config)
-            if _working_model != model:
-                print(f"[gemini] using model {model}")
-            _working_model = model
-            return resp
-        except Exception as e:
-            last = e
-            text = str(e).lower()
-            retired = "not_found" in text or "404" in text or "not found" in text or "not supported" in text
-            busy = "503" in text or "unavailable" in text or "overloaded" in text or "high demand" in text
-            if retired or busy:
-                print(f"[gemini] model {model} {'busy' if busy else 'unavailable'}, trying next")
+    for rnd in range(_ROUNDS):
+        if rnd:
+            wait = _BACKOFF[min(rnd - 1, len(_BACKOFF) - 1)]
+            if _t.time() - start + wait > _DEADLINE:
+                break
+            print(f"[gemini] all models busy, retrying in {wait}s (round {rnd + 1}/{_ROUNDS})")
+            _t.sleep(wait)
+        order = ([_working_model] if _working_model else []) + _MODEL_CHAIN
+        tried_any = False
+        for model in dict.fromkeys(order):
+            if model in _retired:
+                continue
+            if _t.time() - start > _DEADLINE:
+                break
+            tried_any = True
+            try:
+                resp = _gemini.models.generate_content(model=model, contents=contents, config=config)
+                if _working_model != model:
+                    print(f"[gemini] using model {model}")
+                _working_model = model
+                return resp
+            except Exception as e:
+                last = e
+                low = str(e).lower()
                 if _working_model == model:
                     _working_model = None
-                continue
-            print(f"[gemini] {type(e).__name__}: {str(e)[:300]}")
-            raise
+                if _is_retired(low):
+                    print(f"[gemini] model {model} retired, skipping it from now on")
+                    _retired.add(model)
+                    continue
+                if _is_busy(low) or _is_quota(low):
+                    print(f"[gemini] model {model} {'over quota' if _is_quota(low) else 'busy'}, trying next")
+                    continue
+                print(f"[gemini] {type(e).__name__}: {str(e)[:300]}")
+                raise
+        if not tried_any:
+            break
+    if last is None:
+        last = RuntimeError("No Gemini model is available for this API key.")
     raise last
 
 
