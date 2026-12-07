@@ -334,7 +334,7 @@ function insights(stats) {
   if (haz) list.push({ icon: AlertTriangle, color: '#F87171', title: `${haz} hazardous item${haz > 1 ? 's' : ''} found`, text: 'Keep them in a separate box and drop them at an e-waste or hazardous collection point.' })
   if (stats.needs_cleaning) list.push({ icon: Droplets, color: '#FBBF24', title: `${stats.needs_cleaning} item${stats.needs_cleaning > 1 ? 's' : ''} need cleaning`, text: 'Dirty or capped recyclables lose most of their value. Rinse and remove caps first.' })
   if (top) list.push({ icon: Package, color: '#60A5FA', title: `Most of your waste is ${top[0]}`, text: `${top[1].toFixed(2)} kg so far. Reducing this one material moves your numbers the most.` })
-  if (!list.length) list.push({ icon: ScanLine, color: '#86d028', title: 'Nothing to flag yet', text: 'Scan a few photos and EcoLoop will point out what to fix first.' })
+  if (!list.length) list.push({ icon: ScanLine, color: '#86d028', title: 'Nothing to flag yet', text: 'Scan a few photos and TRASHURE-AI will point out what to fix first.' })
   list.push({ icon: Sparkles, color: '#86d028', title: 'Ask the AI coach', text: 'Get advice built from your own scans, in your language.' })
   return list
 }

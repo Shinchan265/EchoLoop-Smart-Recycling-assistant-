@@ -40,8 +40,8 @@ export default function App() {
 
   useEffect(() => {
     const out = () => setUser(null)
-    window.addEventListener('ecoloop:logout', out)
-    return () => window.removeEventListener('ecoloop:logout', out)
+    window.addEventListener('trashure:logout', out)
+    return () => window.removeEventListener('trashure:logout', out)
   }, [])
 
   const signIn = ({ token, user }) => { setToken(token); setUser(user) }

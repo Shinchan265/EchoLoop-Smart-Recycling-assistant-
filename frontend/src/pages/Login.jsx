@@ -38,9 +38,9 @@ export default function Login() {
       <section className="auth-hero">
         <Link to="/" className="brand" aria-label="Back to home"><Brand /></Link>
         <div>
-          <VortexText as="h1" text="Every item back into the loop." delay={0.2} />
+          <VortexText as="h1" text="Turn trash into treasure." delay={0.2} />
           <motion.p className="lede" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.8 }}>
-            Point your camera at any pile of waste. EcoLoop names every item, tells you which bin it
+            Point your camera at any pile of waste. TRASHURE-AI names every item, tells you which bin it
             goes in, and tracks where it ends up.
           </motion.p>
         </div>

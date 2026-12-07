@@ -17,6 +17,6 @@ export function LogoMark({ size = 28, spin = true }) {
 
 export default function Brand() {
   return (
-    <div className="brand"><LogoMark /> EcoLoop</div>
+    <div className="brand"><LogoMark /> TRASHURE-AI</div>
   )
 }

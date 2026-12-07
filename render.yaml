@@ -1,7 +1,7 @@
 # Render: runs the FastAPI backend (free tier). Add GEMINI_API_KEY in the Render dashboard.
 services:
   - type: web
-    name: ecoloop-api
+    name: trashure-api
     runtime: python
     plan: free
     rootDir: backend

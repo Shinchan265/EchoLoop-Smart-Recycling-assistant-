@@ -5,7 +5,7 @@ import { BookOpen, Camera, Coins, Leaf, LogOut, Package, Trash2 } from 'lucide-r
 import { useAuth } from '../App'
 import { api, rupees } from '../api'
 
-const photoKey = (u) => `ecoloop_photo_${u?.id}`
+const photoKey = (u) => `trashure_photo_${u?.id}`
 const readPhoto = (u) => { try { return localStorage.getItem(photoKey(u)) } catch { return null } }
 
 // shrink a picked image to a small square avatar (keeps localStorage tiny)

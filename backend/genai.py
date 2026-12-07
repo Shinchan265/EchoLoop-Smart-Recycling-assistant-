@@ -83,7 +83,7 @@ Return ONLY a JSON array of objects:
 def coach(question, stats, history=None, lang="en"):
     language = LANGS.get(lang, "English")
     convo = "\n".join(f"{m['role']}: {m['text']}" for m in (history or [])[-6:])
-    prompt = f"""You are EcoLoop Coach, a friendly, practical recycling assistant for India.
+    prompt = f"""You are TRASHURE-AI Coach, a friendly, practical recycling assistant for India.
 {KNOWLEDGE}
 User data: {_history_summary(stats)}
 Conversation so far:

@@ -144,7 +144,7 @@ export default function Landing() {
         <div className="lp-wrap lp-nav-inner">
           <a href="#top" className="lp-logo">
             <span className="lp-logo-ic"><Leaf size={18} /><i /></span>
-            <span><b>ECOLOOP</b><small>Every item back into the loop</small></span>
+            <span><b>TRASHURE-AI</b><small>Turn trash into treasure</small></span>
           </a>
           <nav className="lp-links" aria-label="Sections">
             {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
@@ -172,7 +172,7 @@ export default function Landing() {
               <span className="lp-h1-serif">Your choices last longer.</span>
             </h1>
             <p className="lp-lede">
-              Only 9% of the world's plastic waste is recycled. EcoLoop uses AI to tell you what every piece of your waste is, where it should go, and what it is worth.
+              Only 9% of the world's plastic waste is recycled. TRASHURE-AI uses AI to tell you what every piece of your waste is, where it should go, and what it is worth.
             </p>
             <div className="lp-actions">
               <Link to={cta.to} className="btn lp-btn"><Leaf size={17} /> {user ? 'Open dashboard' : 'Start scanning'}</Link>
@@ -204,7 +204,7 @@ export default function Landing() {
             )}
           </div>
           <a href="#crisis" className="lp-scroll"><span className="lp-mouse"><i /></span>Scroll down</a>
-          <span className="lp-sys">EcoLoop eco OS v1.0</span>
+          <span className="lp-sys">TRASHURE-AI eco OS v1.0</span>
         </div>
       </section>
 
@@ -323,7 +323,7 @@ export default function Landing() {
             <div className="lp-glass lp-code lp-code-cta">
               <ScanLine size={24} />
               <b>Not sure what it is?</b>
-              <p className="lp-note">Scan it. EcoLoop names the material and tells you which bin it goes in.</p>
+              <p className="lp-note">Scan it. TRASHURE-AI names the material and tells you which bin it goes in.</p>
               <Link to={cta.to} className="lp-link">Try it <ArrowRight size={14} /></Link>
             </div>
           </div>
@@ -334,7 +334,7 @@ export default function Landing() {
       <section className="lp-section lp-alt" id="how">
         <div className="lp-wrap">
           <div className="lp-head">
-            <div className="lp-tag"><span /> How EcoLoop works</div>
+            <div className="lp-tag"><span /> How TRASHURE-AI works</div>
             <h2>From one photo <em className="serif">to a closed loop.</em></h2>
           </div>
           <div className="lp-steps">
@@ -380,7 +380,7 @@ export default function Landing() {
       <footer className="lp-footer">
         <div className="lp-wrap">
           <div className="lp-foot-top">
-            <span className="lp-logo"><span className="lp-logo-ic"><Leaf size={16} /></span><b>ECOLOOP</b></span>
+            <span className="lp-logo"><span className="lp-logo-ic"><Leaf size={16} /></span><b>TRASHURE-AI</b></span>
             <span className="lp-label">Smart recycling assistant, problem statement 06</span>
           </div>
           <div className="lp-sources">
@@ -393,10 +393,10 @@ export default function Landing() {
 
       {/* ---------- video modal ---------- */}
       {modal && (
-        <div className="lp-modal" onClick={(e) => e.target === e.currentTarget && setModal(false)} role="dialog" aria-modal="true" aria-label="EcoLoop video">
+        <div className="lp-modal" onClick={(e) => e.target === e.currentTarget && setModal(false)} role="dialog" aria-modal="true" aria-label="TRASHURE-AI video">
           <div className="lp-modal-box">
             <div className="lp-modal-head">
-              <b>EcoLoop — Keep plastic in the loop</b>
+              <b>TRASHURE-AI — Keep plastic in the loop</b>
               <button onClick={() => setModal(false)} aria-label="Close video"><X size={18} /></button>
             </div>
             <video ref={modalVideo} controls playsInline>

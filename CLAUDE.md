@@ -1,4 +1,4 @@
-# EcoLoop — Smart Recycling Assistant (hackathon project)
+# TRASHURE-AI — Smart Recycling Assistant (hackathon project)
 
 Problem statement 06: a computer-vision system that recognises recyclable, reusable,
 biodegradable and hazardous materials, a Digital Twin that tracks material flow, and

@@ -1,5 +1,5 @@
 """
-EcoLoop backend - FastAPI.
+TRASHURE-AI backend - FastAPI.
 Run:  uvicorn main:app --reload --port 8000
 Docs: http://localhost:8000/docs
 """
@@ -31,7 +31,7 @@ import genai  # noqa: E402
 import twin  # noqa: E402
 from categories import CATEGORIES  # noqa: E402
 
-app = FastAPI(title="EcoLoop - Smart Recycling Assistant")
+app = FastAPI(title="TRASHURE-AI - Smart Recycling Assistant")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 

@@ -12,11 +12,11 @@ const TABS = [
   { id: 'quiz', label: 'Quick quiz' },
 ]
 
-const readTab = () => { try { return localStorage.getItem('ecoloop_learn_tab') || 'bins' } catch { return 'bins' } }
+const readTab = () => { try { return localStorage.getItem('trashure_learn_tab') || 'bins' } catch { return 'bins' } }
 
 export default function Learn() {
   const [tab, setTab] = useState(readTab)
-  const go = (t) => { setTab(t); try { localStorage.setItem('ecoloop_learn_tab', t) } catch { /* ignore */ } }
+  const go = (t) => { setTab(t); try { localStorage.setItem('trashure_learn_tab', t) } catch { /* ignore */ } }
 
   return (
     <>
@@ -91,7 +91,7 @@ function Codes() {
       <Link to="/scan" className="ln-code ln-code-cta">
         <ScanLine size={26} />
         <b>Not sure which plastic it is?</b>
-        <p className="ln-note">Scan it and EcoLoop tells you the material and the right bin.</p>
+        <p className="ln-note">Scan it and TRASHURE-AI tells you the material and the right bin.</p>
       </Link>
     </div>
   )
@@ -121,7 +121,7 @@ function Myths() {
   )
 }
 
-const BEST_KEY = 'ecoloop_quiz_best'
+const BEST_KEY = 'trashure_quiz_best'
 const readBest = () => { try { return Number(localStorage.getItem(BEST_KEY)) || 0 } catch { return 0 } }
 
 function Quiz() {

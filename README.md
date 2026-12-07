@@ -1,6 +1,6 @@
-# EcoLoop — Smart Recycling Assistant
+# TRASHURE-AI — Smart Recycling Assistant
 
-Photograph a pile of waste. EcoLoop finds every item, sorts it into **recyclable,
+Photograph a pile of waste. TRASHURE-AI finds every item, sorts it into **recyclable,
 reusable, biodegradable or hazardous**, tracks where it goes in a **Digital Twin**,
 and gives **AI-written personal advice** in five Indian languages.
 
@@ -8,7 +8,7 @@ and gives **AI-written personal advice** in five Indian languages.
 
 ## 1. One-time setup (15 minutes)
 
-You need **Python 3.10+** and **Node.js 18+** installed.
+You need **Python 3.10+** and **Node.js 20+** installed.
 
 ### Get a free Gemini API key
 1. Go to https://aistudio.google.com/apikey and click **Create API key**.
@@ -78,7 +78,27 @@ A local file always wins; if a photo can't load, the card shows a designed fallb
 
 ---
 
-## 3. Check it is working
+## 3. Deploy it online (Vercel, free)
+
+The repo is ready for Vercel: `vercel.json` runs the React frontend and the FastAPI
+backend as one project with one link.
+
+1. Fork or copy this repo to your own GitHub.
+2. On **vercel.com**: **Add New → Project**, import the repo, keep the build settings, click **Deploy**.
+3. **Settings → Environment Variables:** add `GEMINI_API_KEY` (your key from AI Studio),
+   ticking Production, Preview and Development.
+4. **Storage → Create Database → Neon (Postgres)**, free plan, then **Connect** it to the project.
+   This adds `DATABASE_URL` automatically. Without it, accounts are forgotten between requests.
+5. **Deployments → ⋯ → Redeploy** so the new settings are used.
+6. Open `https://<your-site>.vercel.app/api/health`. You want `"database": "postgres"` and `"gemini": true`.
+
+Online, detection uses Gemini only (YOLO/PyTorch is too large for Vercel), so a scan
+needs internet. If Google is overloaded the app retries for up to ~45 seconds, then
+says "Gemini servers are busy" and you can simply try again.
+
+---
+
+## 4. Check it is working
 
 1. Open http://localhost:8000/api/health. You should see `"yolo": true` and/or `"gemini": true`.
 2. The bottom-left of the app shows which engines are loaded (green dot = ready).
@@ -89,7 +109,7 @@ No model available yet? Set `DETECTOR=demo` in `.env` to test the UI with sample
 
 ---
 
-## 4. Make detection better (optional, high impact)
+## 5. Make detection better (optional, high impact)
 
 The default YOLO model (COCO) knows bottles, cups, fruit, phones, laptops and similar items.
 For real litter (cans, wrappers, cardboard, cigarette butts):
@@ -104,7 +124,7 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 
 ---
 
-## 5. Demo script (90 seconds)
+## 6. Demo script (90 seconds)
 
 1. **Login page.** Let the vortex animation play for a second. It sets the tone.
 2. **Scan.** Put a messy pile on the table: plastic bottle with cap on, AA battery,
@@ -121,7 +141,7 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 
 ---
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -129,11 +149,12 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 | Engine says "No model loaded" | Add `GEMINI_API_KEY` to `.env`, or install `ultralytics`. Restart. |
 | Camera button opens the gallery | Normal on desktop. On a phone, use the https ngrok link. |
 | Gemini error / slow | Venue Wi-Fi. YOLO results still show. Try a phone hotspot. |
+| "Gemini servers are busy" | Google is overloaded. Wait a few seconds and scan again. |
 | `yolov8n.pt` download fails | Needs internet once. Or copy the file into `backend/`. |
 | Changed frontend but demo mode shows old UI | Run `npm run build` again. |
 
 ---
 
-## 7. Project map
+## 8. Project map
 
 See `CLAUDE.md` for the architecture, API list and conventions. Claude Code reads it automatically.

@@ -1,5 +1,5 @@
 // Tiny API client. Token lives in localStorage so a refresh keeps you logged in.
-const KEY = 'ecoloop_token'
+const KEY = 'trashure_token'
 
 export const getToken = () => {
   try { return localStorage.getItem(KEY) } catch { return null }
@@ -22,7 +22,7 @@ async function request(path, { method = 'GET', body, form } = {}) {
   const data = await res.json().catch(() => ({}))
   if (res.status === 401 && path !== '/auth/login') {
     setToken(null)
-    window.dispatchEvent(new Event('ecoloop:logout'))
+    window.dispatchEvent(new Event('trashure:logout'))
   }
   if (!res.ok) {
     const d = data.detail
