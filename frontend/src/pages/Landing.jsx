@@ -381,7 +381,7 @@ export default function Landing() {
         <div className="lp-wrap">
           <div className="lp-foot-top">
             <span className="lp-logo"><span className="lp-logo-ic"><Leaf size={16} /></span><b>TRASHURE-AI</b></span>
-            <span className="lp-label">Smart recycling assistant, problem statement 06</span>
+            <span className="lp-label">AI recycling assistant for India</span>
           </div>
           <div className="lp-sources">
             <span className="lp-label">Sources</span>

@@ -1,4 +1,4 @@
-# TRASHURE-AI — Smart Recycling Assistant
+# TRASHURE-AI — AI recycling assistant
 
 Photograph a pile of waste. TRASHURE-AI finds every item, sorts it into **recyclable,
 reusable, biodegradable or hazardous**, tracks where it goes in a **Digital Twin**,
@@ -63,7 +63,7 @@ Or just double-click `start.bat` (Windows) / run `./start.sh` (Mac/Linux) after 
 ---
 
 ### Optional: play the landing video offline
-The landing page streams its background video from the internet. To keep it working on bad venue Wi-Fi, download it once:
+The landing page streams its background video from the internet. To keep it working on slow Wi-Fi, download it once:
 ```bash
 mkdir -p frontend/public/media && curl -L -o frontend/public/media/hero.mp4 https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/hero-bg-glass-ball-1_5mb.mp4
 ```
@@ -124,10 +124,10 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 
 ---
 
-## 6. Demo script (90 seconds)
+## 6. Quick tour
 
-1. **Login page.** Let the vortex animation play for a second. It sets the tone.
-2. **Scan.** Put a messy pile on the table: plastic bottle with cap on, AA battery,
+1. **Login page.** Create an account.
+2. **Scan.** Put a mixed pile on the table: plastic bottle with cap on, AA battery,
    banana peel, newspaper, a can. Take one photo.
    - Boxes appear on every item.
    - Red hazard alert for the battery.
@@ -135,9 +135,7 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 3. **Digital twin.** Show the flow chart growing. Drag *households that segregate*
    from 20% to 80% and watch landfill drop and money saved rise.
 4. **AI coach.** Switch to ಕನ್ನಡ, press the speaker icon on a tip.
-5. Close with: *"We don't just classify waste. We track where it goes and what it's worth."*
-
-**Always have a backup:** record a screen video of this flow the night before.
+5. TRASHURE-AI doesn't just classify waste. It tracks where it goes and what it's worth.
 
 ---
 
@@ -148,10 +146,10 @@ Gemini already catches most items YOLO misses, so this step is a bonus, not a bl
 | "Cannot reach the server" | Backend is not running. Start uvicorn on port 8000. |
 | Engine says "No model loaded" | Add `GEMINI_API_KEY` to `.env`, or install `ultralytics`. Restart. |
 | Camera button opens the gallery | Normal on desktop. On a phone, use the https ngrok link. |
-| Gemini error / slow | Venue Wi-Fi. YOLO results still show. Try a phone hotspot. |
+| Gemini error / slow | Slow internet. YOLO results still show (laptop only). Try a phone hotspot. |
 | "Gemini servers are busy" | Google is overloaded. Wait a few seconds and scan again. |
 | `yolov8n.pt` download fails | Needs internet once. Or copy the file into `backend/`. |
-| Changed frontend but demo mode shows old UI | Run `npm run build` again. |
+| Changed frontend but single-port mode shows old UI | Run `npm run build` again. |
 
 ---
 

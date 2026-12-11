@@ -2,11 +2,11 @@
 Material knowledge base: maps a detected label -> category, material,
 disposal instruction, typical weight and scrap value.
 
-Categories (the 4 required by the problem statement):
+Categories:
   recyclable | reusable | biodegradable | hazardous
 
-Numbers (weight, scrap price, CO2 factor) are rough demo estimates.
-Replace them with local figures before the final pitch if you can.
+Weights and CO2 factors are estimates; scrap prices are Indian kabadiwala rates.
+Update them with local figures when they change.
 """
 
 CATEGORIES = {

@@ -69,7 +69,7 @@ export default function Login() {
               {mode === 'register' && (
                 <motion.div className="field" key="name" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
                   <label htmlFor="name">Your name</label>
-                  <input id="name" className="input" value={form.name} onChange={set('name')} placeholder="Suzuka" required />
+                  <input id="name" className="input" value={form.name} onChange={set('name')} placeholder="Your name" required />
                 </motion.div>
               )}
             </AnimatePresence>

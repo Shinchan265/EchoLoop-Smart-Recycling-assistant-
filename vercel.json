@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "ecoloop-api": {
+    "api": {
       "root": "backend/",
       "framework": "fastapi",
       "entrypoint": "main:app",
@@ -18,7 +18,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": { "service": "ecoloop-api" } },
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
     { "source": "/(.*)", "destination": { "service": "frontend" } }
   ]
 }

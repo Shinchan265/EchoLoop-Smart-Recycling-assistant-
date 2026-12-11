@@ -1,10 +1,10 @@
-# TRASHURE-AI — Smart Recycling Assistant (hackathon project)
+# TRASHURE-AI — AI recycling assistant
 
-Problem statement 06: a computer-vision system that recognises recyclable, reusable,
+A computer-vision system that recognises recyclable, reusable,
 biodegradable and hazardous materials, a Digital Twin that tracks material flow, and
 Generative AI that gives personalised recommendations for a circular economy.
 
-Solo builder, 2-day hackathon. **The live demo must never crash.** Prefer small, safe
+**The live site must never crash.** Prefer small, safe
 changes; keep every feature working end-to-end after each change.
 
 ## Run it
@@ -23,12 +23,12 @@ npm install
 npm run dev                 # http://localhost:5173 (proxies /api to :8000)
 ```
 
-Single-port demo (for ngrok / phone camera): `cd frontend && npm run build`, then
+Single-port mode (for ngrok / phone camera): `cd frontend && npm run build`, then
 only run the backend; it serves `frontend/dist` at http://localhost:8000.
 Then `ngrok http 8000` gives an https URL that works on phones (camera needs https).
 
 UI testing without any model: set `DETECTOR=demo` in `backend/.env` (fake detections,
-clearly labelled "Demo" in the UI). Never present demo mode to judges as real.
+clearly labelled "Demo" in the UI). Never present demo mode as real detection.
 
 ## Architecture
 
